@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    // local onde ficará os arquivos .js que serão submetidos a um servidor web
+    "outDir": "./dist",
+    /* 
+      sistema de importação/exportação dos módulos da aplicação
+      "commonjs" → require(<module_name>)
+      "ES6+" → import/export
+      Ao final da compilação, o Typescript gerará o código JavaScript
+      usando a syntax definida abaixo
+    */
+    "module": "commonjs",
+    /* versão do ECMAScript o qual o Typescript gerará o código final
+       envolve questões de compatibilidade com a versão do node do servidor
+       https://node.green
+    */
+    "target": "es2019",
+    "esModuleInterop": true,
+    "allowJs": true
+  }
+}
