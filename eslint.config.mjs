@@ -13,7 +13,7 @@ export default defineConfig([
   },
   tseslint.configs.recommended,
   love,
-  globalIgnores(["node_modules", "dist"]),
+  globalIgnores(["node_modules", "dist", "**/*.spec.{js,mjs,cjs,ts,mts,cts}"]),
   {
     rules: {
       "@typescript-eslint/no-magic-numbers": "off",
