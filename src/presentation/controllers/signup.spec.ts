@@ -7,35 +7,26 @@ interface SutTypes {
   emailValidatorStub: EmailValidator
 }
 
-const makeSut = (): SutTypes => {
-  /* "Stub" é um tipo de Mock para testes
-     "Dublê de testes"
-     É quando o dev FORÇA o retorno de um
-     método.
-  */
+const makeEmailValidator = (): EmailValidator => {
   class EmailValidatorStub implements EmailValidator {
-    /* Para o ambiente de testes, a maneira
-      (implementação) de como é validado o email
-      não é relevante. O RETORNO da função de
-      validação é o que importa, pois, no final
-      das contas, é esse retorno que quebrará
-      (ou não) os testes.
-    */
-
-    /* 
-      Dica do Coach-Rodrigo: sempre que fazer
-      testes unitários, deve-se criar o mock
-      com o valor do caso base e, caso haja um
-      teste que "precise falhar", moca-se esse
-      valor dentro do escopo desse teste.
-      Isso evita interrupções nos muitos testes
-      que um 'sut' pode possuir.
-    */
     isValid(email: string): boolean {
       return true
     }
   }
-  const emailValidatorStub = new EmailValidatorStub()
+  return new EmailValidatorStub
+}
+
+const makeEmailValidatorWithError = (): EmailValidator => {
+  class EmailValidatorStub implements EmailValidator {
+    isValid(email: string): boolean {
+      throw new Error()
+    }
+  }
+  return new EmailValidatorStub
+}
+
+const makeSut = (): SutTypes => {
+  const emailValidatorStub = makeEmailValidator()
   const sut = new SignUpController(emailValidatorStub)
   return {
     sut,
@@ -56,21 +47,21 @@ describe('SignUp Controller', () => {
     const httpResponse = sut.handle(httpRequest)
     expect(httpResponse.statusCode).toBe(400)
     expect(httpResponse.body).toEqual(new MissingParamError('name'))
-  }),
+  })
 
-    test('Should return 400 if no email is provided', () => {
-      const { sut } = makeSut()
-      const httpRequest = {
-        body: {
-          name: 'any_name',
-          password: 'any_password',
-          passwordConfirmation: 'any_password'
-        }
+  test('Should return 400 if no email is provided', () => {
+    const { sut } = makeSut()
+    const httpRequest = {
+      body: {
+        name: 'any_name',
+        password: 'any_password',
+        passwordConfirmation: 'any_password'
       }
-      const httpResponse = sut.handle(httpRequest)
-      expect(httpResponse.statusCode).toBe(400)
-      expect(httpResponse.body).toEqual(new MissingParamError('email'))
-    })
+    }
+    const httpResponse = sut.handle(httpRequest)
+    expect(httpResponse.statusCode).toBe(400)
+    expect(httpResponse.body).toEqual(new MissingParamError('email'))
+  })
 
   test('Should return 400 if no password is provided', () => {
     const { sut } = makeSut()
@@ -143,12 +134,7 @@ describe('SignUp Controller', () => {
   })
 
   test('Should return 500 if EmailValidator throws', () => {
-    class EmailValidatorStub implements EmailValidator {
-      isValid(email: string): boolean {
-        throw new Error()
-      }
-    }
-    const emailValidatorStub = new EmailValidatorStub()
+    const emailValidatorStub = makeEmailValidatorWithError()
     const sut = new SignUpController(emailValidatorStub)
     const httpRequest = {
       body: {
