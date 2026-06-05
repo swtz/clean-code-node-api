@@ -18,7 +18,6 @@ export default defineConfig([
     rules: {
       "space-before-function-paren": "error",
       "no-magic-numbers": "off",
-      "no-unused-vars": "off",
       "@typescript-eslint/no-magic-numbers": "off",
       "@typescript-eslint/class-methods-use-this": "off",
       "@typescript-eslint/no-explicit-any": "off",
