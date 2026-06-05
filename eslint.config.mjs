@@ -25,6 +25,8 @@ export default defineConfig([
       "@typescript-eslint/strict-boolean-expressions": "off",
       "@typescript-eslint/no-unsafe-member-access": "off",
       "@typescript-eslint/no-unsafe-argument": "off",
+      "@typescript-eslint/prefer-destructuring": "off",
+      "@typescript-eslint/no-unsafe-assignment": "off",
       semi: "off",
     },
   },
